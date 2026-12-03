@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aura Fio · Gestão da Loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Outfit:wght@400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Sora:wght@400..700&family=Archivo:wght@400..700&family=Lora:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-v="login">
+
+<section id="login">
+ <div class="brand">
+  <div class="logo"><i>A</i>Aura Fio</div>
+  <div><h2>Cada peça vendida, cada comissão em seu lugar.</h2><p>Acompanhe vendas, estoque e comissões da equipe em um só painel.</p></div>
+  <small style="color:#8b8f89">© 2026 Aura Fio · Gestão de loja</small>
+ </div>
+ <div class="loginbox">
+  <form id="lf" autocomplete="off">
+   <h1>Entrar no painel</h1>
+   <p style="color:var(--mut);margin:0">Use seu e-mail e senha da loja.</p>
+   <label class="field"><span>E-mail</span><input id="em" type="email" required placeholder="voce@aurafio.com"></label>
+   <label class="field"><span>Senha</span><input id="pw" type="password" required placeholder="Sua senha"></label>
+   <div class="err" id="er" role="alert"></div>
+   <button class="btn full" type="submit">Entrar</button>
+   <div class="demo">Contas de teste:<br>
+    <button type="button" data-u="admin@aurafio.com" data-p="admin123">Gerente</button> (vê tudo) ·
+    <button type="button" data-u="ana@aurafio.com" data-p="ana123">Ana, vendedora</button> (vê só as próprias vendas)</div>
+  </form>
+ </div>
+</section>
+
+<div id="app" hidden>
+ <aside>
+  <div class="logo"><i>A</i>Aura Fio</div>
+  <nav class="nav" id="nav"><div class="pill" id="pill"></div></nav>
+  <div class="me"><div class="av" id="av"></div><div><b id="un"></b><small id="ur"></small></div>
+   <button id="out" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
+ </aside>
+ <main>
+  <header class="top"><div><h1 id="ttl"></h1><p id="sub"></p></div><div class="sp" id="act"></div></header>
+  <div id="views"></div>
+  <div id="curtain"><span id="ctxt"></span></div>
+ </main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="sf">
+ <h2 style="font-size:22px">Registrar venda</h2>
+ <label class="field"><span>Produto</span><select id="sp"></select></label>
+ <label class="field"><span>Quantidade</span><input id="sq" type="number" min="1" value="1"></label>
+ <label class="field" id="ssw"><span>Vendedor</span><select id="ss"></select></label>
+ <div class="err" id="se"></div>
+ <div class="acts"><button type="button" class="btn ghost" id="sc">Cancelar</button><button class="btn brass" type="submit">Registrar venda</button></div>
+</form></dialog>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
